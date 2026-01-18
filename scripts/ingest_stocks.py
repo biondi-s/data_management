@@ -11,7 +11,7 @@ from gimbo.utils.setup import setup_logging, parse_historical_args
 if __name__ == '__main__':
     setup_logging(default_path='../conf/logging.yml')
 
-    db = Database('127.0.0.1', 'user', 'pass', 3306, 'dmv')
+    db = Database('127.0.0.1', '', '', 3306, 'dmv')
     _from, _to, _stock, _crypto, _country = parse_historical_args()
     print( _from, _to, _stock, _crypto, _country)
     scraper = HistoricalStockScraper(db, _from, _to, _stock, _crypto, _country)

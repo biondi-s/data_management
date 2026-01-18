@@ -1,10 +1,10 @@
 stocks:
   uri: jdbc:mysql://localhost:3306/dmv
-  user: user
-  pass: pass
+  user: ""
+  pass: ""
 
 tweets:
-  uri: mongodb://dmv_user:dmv_pass@127.0.0.1/dmv.tweets
+  uri: mongodb://:@127.0.0.1/dmv.tweets
 
 output:
   uri: s3a://dmv/

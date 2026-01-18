@@ -68,11 +68,11 @@ docker-compose up -d
 ```
 
 Service endpoints:
-- MySQL: `localhost:3306` (db `dmv`, user `user`, pass `pass`)
-- MongoDB: `localhost:27017` (db `dmv`, root `example`)
+- MySQL: `localhost:3306` (db `dmv`, user `""`, pass `""`)
+- MongoDB: `localhost:27017` (db `dmv`, root `""`)
 - Adminer (MySQL UI): `http://localhost:8080`
 - Mongo Express: `http://localhost:8081`
-- MinIO (S3): `http://localhost:9000` (user `minio`, pass `minio123`)
+- MinIO (S3): `http://localhost:9000` (user `""`, pass `""`)
 
 Note: `docker-compose.yml` mounts volumes under `/opt/...`. If you are on macOS,
 you may want to change those to a local path you own.
@@ -82,11 +82,11 @@ Main configuration lives in `conf/app_conf.yaml`:
 ```yaml
 stocks:
   uri: jdbc:mysql://localhost:3306/dmv
-  user: user
-  pass: pass
+  user: ""
+  pass: ""
 
 tweets:
-  uri: mongodb://dmv_user:dmv_pass@127.0.0.1/dmv.tweets
+  uri: mongodb://:@127.0.0.1/dmv.tweets
 
 output:
   uri: s3a://dmv/
@@ -152,7 +152,6 @@ The typical workflow is:
 ## Outputs
 - Integrated dataset in MinIO (joined tweets + prices).
 - Visualizations and correlation summaries in notebooks.
-- Slides in `DMV_Biondi_Pierri.pptx`.
 
 ## Notes and limitations
 - Tweet collection depends on scraping; results can vary over time.
@@ -162,7 +161,7 @@ The typical workflow is:
 
 ## Troubleshooting
 - **Spark cannot connect to MinIO**: ensure `nginx` is running and port `9000` is mapped.
-- **MongoDB auth errors**: confirm the `dmv_user` is created (see `docker-compose.yml`).
+- **MongoDB auth errors**: confirm the `""` user is created (see `docker-compose.yml`).
 - **Missing bucket**: create bucket `dmv` in MinIO before running integration.
 - **Investpy failures**: some tickers require exact names/country values.
 
@@ -171,4 +170,3 @@ Ideas to extend the project:
 - Add more social signals (Reddit, news).
 - Use intraday data for finer lead-lag analysis.
 - Experiment with custom sentiment models and topic modeling.
-

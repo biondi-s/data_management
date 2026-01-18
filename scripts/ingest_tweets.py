@@ -24,7 +24,7 @@ def ingest(args):
     _topic = args[0]
     args = args[1:]
     print(args)
-    db = MongoDB('localhost', 27017, "root", "example", "dmv", f"tweets_{_topic}")
+    db = MongoDB('localhost', 27017, "", "", "dmv", f"tweets_{_topic}")
     scraper = tweet.TweetScraper(db)
     logger.info(f"Starting tweet scraper with args: {args}")
     scraper.run(*args)

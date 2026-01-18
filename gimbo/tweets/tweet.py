@@ -75,6 +75,6 @@ if __name__ == '__main__':
     setup_logging(default_path='../../conf/logging.yml')
 
     _from, _to, query_search, username, max_tweets, batch_size = parse_tweet_args()
-    db = MongoDB('localhost', 27017, "dmv_user", "dmv_pass", "dmv", "tweets")
+    db = MongoDB('localhost', 27017, "", "", "dmv", "tweets")
     scraper = TweetScraper(db)
     scraper.run(_from, _to, query_search, username, max_tweets, batch_size)

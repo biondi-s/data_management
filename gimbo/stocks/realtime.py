@@ -19,7 +19,7 @@ class StockScraper(object):
         self._interval = _interval
         self._stock = _stock
         self._scraping_fn = _scraping_fn
-        self._db = Database('127.0.0.1', 'user', 'pass', 3306, 'dmv')
+        self._db = Database('127.0.0.1', '', '', 3306, 'dmv')
 
         self._stocks_table = self.create_table()
 
