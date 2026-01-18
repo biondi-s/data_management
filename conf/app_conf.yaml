@@ -1,0 +1,13 @@
+stocks:
+  uri: jdbc:mysql://localhost:3306/dmv
+  user: user
+  pass: pass
+
+tweets:
+  uri: mongodb://dmv_user:dmv_pass@127.0.0.1/dmv.tweets
+
+output:
+  uri: s3a://dmv/
+
+sentiment:
+  preprocess: true
